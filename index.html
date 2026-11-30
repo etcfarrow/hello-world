@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hello World</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#0a2540;--ink:#ffffff;--sky:#8fd3ff;--pink:#ff5c8a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow:hidden;display:grid;place-items:center;text-align:center}
+.wrap{position:relative;padding:24px}
+svg{position:absolute;left:50%;top:50%;width:min(80vw,520px);height:auto;transform:translate(-50%,-50%);opacity:.55;z-index:0}
+h1{position:relative;z-index:1;margin:0;font-weight:300;font-size:clamp(52px,12vw,128px);line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+p{position:relative;z-index:1;margin:16px 0 0;color:var(--sky);font-weight:500;font-size:18px}
+.dot{color:var(--pink)}
+.spin{transform-origin:200px 200px;animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <svg viewBox="0 0 400 400" aria-hidden="true">
+    <defs>
+      <radialGradient id="g" cx="40%" cy="35%" r="70%">
+        <stop offset="0" stop-color="#8fd3ff" stop-opacity=".55"/>
+        <stop offset="1" stop-color="#0a2540" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <circle cx="200" cy="200" r="180" fill="url(#g)"/>
+    <g class="spin" fill="none" stroke="#8fd3ff" stroke-opacity=".5" stroke-width="1.2">
+      <circle cx="200" cy="200" r="180"/>
+      <ellipse cx="200" cy="200" rx="60" ry="180"/>
+      <ellipse cx="200" cy="200" rx="120" ry="180"/>
+      <line x1="20" y1="200" x2="380" y2="200"/>
+      <ellipse cx="200" cy="200" rx="180" ry="70"/>
+    </g>
+  </svg>
+  <h1>Hello, World<span class="dot">!</span></h1>
+  <p>Thanks for stopping by.</p>
+</div>
+</body>
+</html>
