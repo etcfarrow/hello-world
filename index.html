@@ -3,44 +3,65 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hello World</title>
+<title>Hello, World!</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;600;800&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:#0a2540;--ink:#ffffff;--sky:#8fd3ff;--pink:#ff5c8a}
+:root{--bg:#07080d;--ink:#f4f5f8;--muted:#a8adbb;--cyan:#4fe3ff;--coral:#ff5e57;--sun:#ffc94d;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow:hidden;display:grid;place-items:center;text-align:center}
-.wrap{position:relative;padding:24px}
-svg{position:absolute;left:50%;top:50%;width:min(80vw,520px);height:auto;transform:translate(-50%,-50%);opacity:.55;z-index:0}
-h1{position:relative;z-index:1;margin:0;font-weight:300;font-size:clamp(52px,12vw,128px);line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
-p{position:relative;z-index:1;margin:16px 0 0;color:var(--sky);font-weight:500;font-size:18px}
-.dot{color:var(--pink)}
-.spin{transform-origin:200px 200px;animation:spin 40s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){.spin{animation:none}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Inter Tight",system-ui,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+
+.field{position:fixed;inset:-20%;filter:blur(90px) saturate(140%);opacity:.75}
+.orb{position:absolute;border-radius:50%;mix-blend-mode:screen;animation:drift 22s ease-in-out infinite alternate}
+.o1{width:46vmax;height:46vmax;left:8%;top:18%;background:var(--cyan)}
+.o2{width:40vmax;height:40vmax;right:6%;top:30%;background:var(--coral);animation-duration:27s;animation-delay:-6s}
+.o3{width:30vmax;height:30vmax;left:40%;bottom:6%;background:var(--sun);animation-duration:31s;animation-delay:-12s}
+@keyframes drift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(8vw,-6vh) scale(1.15)}100%{transform:translate(-6vw,8vh) scale(.9)}}
+
+.spot{position:fixed;inset:0;pointer-events:none;background:radial-gradient(600px circle at var(--x,50%) var(--y,50%),rgba(255,255,255,.10),transparent 60%)}
+.grain{position:fixed;inset:0;pointer-events:none;opacity:.18;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 40%,rgba(7,8,13,.85) 100%)}
+
+main{position:relative;z-index:2;height:100%;display:grid;place-items:center;text-align:center;padding:24px}
+h1{margin:0;font-weight:800;font-size:clamp(56px,13vw,184px);line-height:.92;letter-spacing:-.055em;text-wrap:balance}
+h1 em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.02em;background:linear-gradient(100deg,var(--cyan),#fff 45%,var(--coral) 75%,var(--sun));-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.06em}
+.ch{display:inline-block;opacity:0;transform:translateY(.4em) rotate(4deg);filter:blur(8px);animation:rise .9s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes rise{to{opacity:1;transform:none;filter:none}}
+p{margin:28px 0 0;font-weight:200;font-size:clamp(18px,2.2vw,26px);letter-spacing:.01em;color:var(--muted);opacity:0;animation:fade 1.2s ease 1.3s forwards}
+@keyframes fade{to{opacity:1}}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.ch,p{opacity:1;transform:none;filter:none}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <svg viewBox="0 0 400 400" aria-hidden="true">
-    <defs>
-      <radialGradient id="g" cx="40%" cy="35%" r="70%">
-        <stop offset="0" stop-color="#8fd3ff" stop-opacity=".55"/>
-        <stop offset="1" stop-color="#0a2540" stop-opacity="0"/>
-      </radialGradient>
-    </defs>
-    <circle cx="200" cy="200" r="180" fill="url(#g)"/>
-    <g class="spin" fill="none" stroke="#8fd3ff" stroke-opacity=".5" stroke-width="1.2">
-      <circle cx="200" cy="200" r="180"/>
-      <ellipse cx="200" cy="200" rx="60" ry="180"/>
-      <ellipse cx="200" cy="200" rx="120" ry="180"/>
-      <line x1="20" y1="200" x2="380" y2="200"/>
-      <ellipse cx="200" cy="200" rx="180" ry="70"/>
-    </g>
-  </svg>
-  <h1>Hello, World<span class="dot">!</span></h1>
-  <p>Thanks for stopping by.</p>
-</div>
+<div class="field" aria-hidden="true"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div></div>
+<div class="spot" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+
+<main>
+  <div>
+    <h1 aria-label="Hello, World!"><span id="a">Hello,</span> <em id="b">World!</em></h1>
+    <p>Thanks for passing by...</p>
+  </div>
+</main>
+
+<script>
+{
+  const split=(el,start)=>{
+    const t=el.textContent;el.textContent='';
+    [...t].forEach((c,i)=>{const s=document.createElement('span');s.className='ch';s.setAttribute('aria-hidden','true');s.textContent=c;s.style.animationDelay=(start+i*0.05)+'s';el.appendChild(s)});
+    return start+t.length*0.05;
+  };
+  const next=split(document.getElementById('a'),0.15);
+  split(document.getElementById('b'),next+0.1);
+
+  const root=document.documentElement;
+  const move=(x,y)=>{root.style.setProperty('--x',x+'px');root.style.setProperty('--y',y+'px')};
+  addEventListener('pointermove',e=>move(e.clientX,e.clientY),{passive:true});
+}
+</script>
 </body>
 </html>
