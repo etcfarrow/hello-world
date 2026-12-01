@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;600;800&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#07080d;--ink:#f4f5f8;--muted:#a8adbb;--cyan:#4fe3ff;--coral:#ff5e57;--sun:#ffc94d;color-scheme:dark}
+:root{--bg:#07080d;--ink:#f4f5f8;--muted:#d3d7e0;--cyan:#4fe3ff;--coral:#ff5e57;--sun:#ffc94d;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Inter Tight",system-ui,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
@@ -26,13 +26,13 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Inter Tight",
 
 main{position:relative;z-index:2;height:100%;display:grid;place-items:center;text-align:center;padding:24px}
 h1{margin:0;font-weight:800;font-size:clamp(56px,13vw,184px);line-height:.92;letter-spacing:-.055em;text-wrap:balance}
-h1 em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.02em;background:linear-gradient(100deg,var(--cyan),#fff 45%,var(--coral) 75%,var(--sun));-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.06em}
+h1 em{display:inline-block;opacity:0;transform:translateY(.25em) scale(.96);filter:blur(10px);animation:rise 1.1s cubic-bezier(.2,.8,.2,1) .55s forwards;font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.02em;background:linear-gradient(100deg,var(--cyan),#fff 45%,var(--coral) 75%,var(--sun));-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.06em}
 .ch{display:inline-block;opacity:0;transform:translateY(.4em) rotate(4deg);filter:blur(8px);animation:rise .9s cubic-bezier(.2,.8,.2,1) forwards}
 @keyframes rise{to{opacity:1;transform:none;filter:none}}
-p{margin:28px 0 0;font-weight:200;font-size:clamp(18px,2.2vw,26px);letter-spacing:.01em;color:var(--muted);opacity:0;animation:fade 1.2s ease 1.3s forwards}
+p{margin:28px 0 0;font-weight:300;font-size:clamp(18px,2.2vw,26px);letter-spacing:.01em;color:var(--muted);opacity:0;animation:fade 1.2s ease 1.4s forwards}
 @keyframes fade{to{opacity:1}}
 
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.ch,p{opacity:1;transform:none;filter:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.ch,p,h1 em{opacity:1;transform:none;filter:none}}
 </style>
 </head>
 <body>
@@ -55,8 +55,7 @@ p{margin:28px 0 0;font-weight:200;font-size:clamp(18px,2.2vw,26px);letter-spacin
     [...t].forEach((c,i)=>{const s=document.createElement('span');s.className='ch';s.setAttribute('aria-hidden','true');s.textContent=c;s.style.animationDelay=(start+i*0.05)+'s';el.appendChild(s)});
     return start+t.length*0.05;
   };
-  const next=split(document.getElementById('a'),0.15);
-  split(document.getElementById('b'),next+0.1);
+  split(document.getElementById('a'),0.15);
 
   const root=document.documentElement;
   const move=(x,y)=>{root.style.setProperty('--x',x+'px');root.style.setProperty('--y',y+'px')};
